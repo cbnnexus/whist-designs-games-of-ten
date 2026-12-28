@@ -1,6 +1,6 @@
 # Games of ten in pairs with one player resting
 
-We give explicit simple **(2,10) generalized whist tournament designs** for 33 of the 42 possible exceptions in [Abel, Costa, Finizio and Greig, JCMCC 61 (2007), 3–19, Theorem 4.5](https://combinatorialpress.com/article/jcmcc/Volume%20061/vol-061-paper%201.pdf#page=15). We also give [families of whist frames over finite fields](FRAMES.md). The reference list is the one printed in 2007. We make no claim of priority.
+We give explicit simple **(2,10) generalized whist tournament designs** for 35 of the 42 possible exceptions in [Abel, Costa, Finizio and Greig, JCMCC 61 (2007), 3–19, Theorem 4.5](https://combinatorialpress.com/article/jcmcc/Volume%20061/vol-061-paper%201.pdf#page=15). We also give [families of whist frames over finite fields](FRAMES.md). The reference list is the one printed in 2007. We make no claim of priority.
 
 For $v=10n+1$ players, a schedule has $v$ rounds. Each player rests once. Each round divides the other players into $n$ games of five teams of two. Each pair of players are partners once and opponents eight times (Definition 1.1, $a=1$). Here **simple** means that no ten-player set occurs twice, even with different partners.
 
@@ -26,11 +26,13 @@ The verifier streams each schedule, checks every round as a partition, counts pa
 | 17 | 171 | Translations on $\mathbb Z_{9}\times\mathbb Z_{19}$ | 2,907 |
 | 20 | 201 | Translations on $\mathbb Z_{3}\times\mathbb Z_{67}$ | 4,020 |
 | 22 | 221 | Translations on $\mathbb Z_{13}\times\mathbb Z_{17}$ | 4,862 |
+| 23 | 231 | Translations on $\mathbb Z_{3}\times\mathbb Z_{77}$ | 5,313 |
 | 26 | 261 | Translations on $\mathbb Z_3^2\times\mathbb Z_{29}$ | 6,786 |
 | 30 | 301 | Translations on $\mathbb Z_{7}\times\mathbb Z_{43}$ | 9,030 |
 | 35 | 351 | Translations on $\mathbb Z_3^3\times\mathbb Z_{13}$ | 12,285 |
 | 38 | 381 | Translations on $\mathbb Z_{3}\times\mathbb Z_{127}$ | 14,478 |
 | 39 | 391 | Frame $30^{13}$ | 15,249 |
+| 51 | 511 | Translations on $\mathbb Z_{7}\times\mathbb Z_{73}$ | 26,061 |
 | 68 | 681 | Frame $40^{17}$ | 46,308 |
 | 73 | 731 | Frame $10^{73}$ | 53,363 |
 | 79 | 791 | Frame $10^{79}$ | 62,489 |
@@ -55,7 +57,7 @@ The verifier streams each schedule, checks every round as a partition, counts pa
 | 207 | 2071 | Truncated transversal design | 428,697 |
 | 268 | 2681 | Frame $40^{67}$ | 718,508 |
 
-Each row is one case. Both constructions of the 2051-player schedule have the indicated game count. The other 9 parameters on the printed list are outside our result. They are 23, 47, 50, 51, 58, 59, 83, 90, 112. The excluded case $n=2$ is separate from the 42.
+Each row is one case. Both constructions of the 2051-player schedule have the indicated game count. The other 7 parameters on the printed list are outside our result. They are 47, 50, 58, 59, 83, 90, 112. The excluded case $n=2$ is separate from the 42.
 
 ### Direct schedules
 
