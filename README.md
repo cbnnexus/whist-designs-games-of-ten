@@ -1,6 +1,6 @@
 # Games of ten in pairs with one player resting
 
-We give explicit simple **(2,10) generalized whist tournament designs** for 37 of the 42 possible exceptions in [Abel, Costa, Finizio and Greig, JCMCC 61 (2007), 3–19, Theorem 4.5](https://combinatorialpress.com/article/jcmcc/Volume%20061/vol-061-paper%201.pdf#page=15). We also give [families of whist frames over finite fields](FRAMES.md). The reference list is the one printed in 2007. We make no claim of priority.
+We give explicit simple **(2,10) generalized whist tournament designs** for 38 of the 42 possible exceptions in [Abel, Costa, Finizio and Greig, JCMCC 61 (2007), 3–19, Theorem 4.5](https://combinatorialpress.com/article/jcmcc/Volume%20061/vol-061-paper%201.pdf#page=15). We also give [families of whist frames over finite fields](FRAMES.md). The reference list is the one printed in 2007. We make no claim of priority.
 
 For $v=10n+1$ players, a schedule has $v$ rounds. Each player rests once. Each round divides the other players into $n$ games of five teams of two. Each pair of players are partners once and opponents eight times (Definition 1.1, $a=1$). Here **simple** means that no ten-player set occurs twice, even with different partners.
 
@@ -39,6 +39,7 @@ The verifier streams each schedule, checks every round as a partition, counts pa
 | 79 | 791 | Frame $10^{79}$ | 62,489 |
 | 80 | 801 | Translations on $\mathbb Z_3^2\times\mathbb Z_{89}$ | 64,080 |
 | 83 | 831 | Translations on $\mathbb Z_{3}\times\mathbb Z_{277}$ | 68,973 |
+| 90 | 901 | Translations on $\mathbb Z_{901}$ (Z-cyclic) | 81,090 |
 | 92 | 921 | Frame $40^{23}$ | 84,732 |
 | 93 | 931 | Frame $30^{31}$ | 86,583 |
 | 95 | 951 | Frame $50^{19}$ | 90,345 |
@@ -59,7 +60,7 @@ The verifier streams each schedule, checks every round as a partition, counts pa
 | 207 | 2071 | Truncated transversal design | 428,697 |
 | 268 | 2681 | Frame $40^{67}$ | 718,508 |
 
-Each row is one case. Both constructions of the 2051-player schedule have the indicated game count. The other 5 parameters on the printed list are outside our result. They are 50, 58, 59, 90, 112. The excluded case $n=2$ is separate from the 42.
+Each row is one case. Both constructions of the 2051-player schedule have the indicated game count. The other 4 parameters on the printed list are outside our result. They are 50, 58, 59, 112. The excluded case $n=2$ is separate from the 42.
 
 ### Direct schedules
 
