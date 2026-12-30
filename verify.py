@@ -333,6 +333,7 @@ ORDERS = (
     381,
     391,
     471,
+    501,
     511,
     681,
     731,
@@ -413,6 +414,26 @@ def product351():
                        for s, d in ((117, 3), (39, 3), (13, 3), (1, 13)))
 
         yield [tuple(map(label, g)) for g in games]
+
+
+def fixed501():
+    games = DATA["starter501"]
+    require(sorted(chain.from_iterable(games)) == list(range(1, 501)), "starter501")
+    for t in range(500):
+        # Add four digits independently, with no carries. Player 500 stays.
+        def label(x, t=t):
+            return 500 if x == 500 else sum(
+                s * ((x // s + t // s) % d)
+                for s, d in ((125, 4), (25, 5), (5, 5), (1, 5))
+            )
+
+        yield [tuple(map(label, g)) for g in games]
+    # Cosets of the ten elements (c,x,0,0) with c even. Partners differ by 250.
+    yield [
+        tuple(c + 25 * x + r + e for x in range(5) for e in (0, 250))
+        for c in (0, 125)
+        for r in range(25)
+    ]
 
 
 def direct(v):
@@ -621,6 +642,8 @@ def schedule(v, also_frames=False):
         return product801()
     if v == 351:
         return product351()
+    if v == 501:
+        return fixed501()
     if v in TRUNCATED:
         return compose(*TRUNCATED[v])
     if str(v) in DATA["direct"]:

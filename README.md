@@ -1,6 +1,6 @@
 # Games of ten in pairs with one player resting
 
-We give explicit simple **(2,10) generalized whist tournament designs** for 38 of the 42 possible exceptions in [Abel, Costa, Finizio and Greig, JCMCC 61 (2007), 3–19, Theorem 4.5](https://combinatorialpress.com/article/jcmcc/Volume%20061/vol-061-paper%201.pdf#page=15). We also give [families of whist frames over finite fields](FRAMES.md). The reference list is the one printed in 2007. We make no claim of priority.
+We give explicit simple **(2,10) generalized whist tournament designs** for 39 of the 42 possible exceptions in [Abel, Costa, Finizio and Greig, JCMCC 61 (2007), 3–19, Theorem 4.5](https://combinatorialpress.com/article/jcmcc/Volume%20061/vol-061-paper%201.pdf#page=15). We also give [families of whist frames over finite fields](FRAMES.md). The reference list is the one printed in 2007. We make no claim of priority.
 
 For $v=10n+1$ players, a schedule has $v$ rounds. Each player rests once. Each round divides the other players into $n$ games of five teams of two. Each pair of players are partners once and opponents eight times (Definition 1.1, $a=1$). Here **simple** means that no ten-player set occurs twice, even with different partners.
 
@@ -33,6 +33,7 @@ The verifier streams each schedule, checks every round as a partition, counts pa
 | 38 | 381 | Translations on $\mathbb Z_{3}\times\mathbb Z_{127}$ | 14,478 |
 | 39 | 391 | Frame $30^{13}$ | 15,249 |
 | 47 | 471 | Translations on $\mathbb Z_{3}\times\mathbb Z_{157}$ | 22,137 |
+| 50 | 501 | One fixed player, translations on $\mathbb Z_4\times\mathbb Z_5^3$ | 25,050 |
 | 51 | 511 | Translations on $\mathbb Z_{7}\times\mathbb Z_{73}$ | 26,061 |
 | 68 | 681 | Frame $40^{17}$ | 46,308 |
 | 73 | 731 | Frame $10^{73}$ | 53,363 |
@@ -60,7 +61,7 @@ The verifier streams each schedule, checks every round as a partition, counts pa
 | 207 | 2071 | Truncated transversal design | 428,697 |
 | 268 | 2681 | Frame $40^{67}$ | 718,508 |
 
-Each row is one case. Both constructions of the 2051-player schedule have the indicated game count. The other 4 parameters on the printed list are outside our result. They are 50, 58, 59, 112. The excluded case $n=2$ is separate from the 42.
+Each row is one case. Both constructions of the 2051-player schedule have the indicated game count. The other 3 parameters on the printed list are outside our result. They are 58, 59, 112. The excluded case $n=2$ is separate from the 42.
 
 ### Direct schedules
 
@@ -73,6 +74,8 @@ For **801**, use `starter801` and the rule for 261 with $267a+89b+c$, $0\le c<89
 For **351**, use `starter351` in the same file, again pairing adjacent entries. Write each label as $117a+39b+13c+y$ with $0\le a,b,c<3$ and $0\le y<13$. Add the four coordinates of the round number independently modulo $3,3,3,13$. The translation group is noncyclic of exponent 39. The initial round covers every nonzero point once. For each nonzero difference it contains one ordered partnership and eight ordered oppositions. Translation takes each occurrence to a given ordered pair with that difference exactly once. The program also checks all 12,285 player sets for repetition.
 
 The construction for **161** fixes one extra player, labelled 160. Translate the paired games in `cert161.json` by each element of $\mathbb Z_{160}$. Round 160 consists of the sixteen residue classes modulo 16, partnering each player with the player 80 steps away. In the initial round, finite ordered partner differences occur once each except for 0 and 80, which are absent. Nonzero opponent differences occur eight times each except for multiples of 16 other than 80, which occur seven times each. These counts in `rotational` suffice because a given ordered pair with the specified difference receives exactly one translate of each occurrence. The last round supplies exactly the missing meetings. The fixed player's partner and eight opponents each run through every finite player under translation.
+
+The construction for **501** also fixes one extra player, labelled 500. Read adjacent pairs in `starter501`. Write every other label as $125c+25x+5y+z$ with $0\le c<4$ and $0\le x,y,z<5$, and add the four coordinates of the round number independently modulo $4,5,5,5$, keeping 500 fixed. This gives rounds 0 to 499. Round 500 consists of the fifty cosets of the subgroup $H$ of the ten elements $(c,x,0,0)$ with $c$ even, partnering each player with its translate by $(2,0,0,0)$, which is label 250. In the initial round every nonzero point occurs once. Finite ordered partner differences occur once each except for 0 and 250, which are absent. Nonzero opponent differences occur eight times each except for the eight elements of $H$ other than 0 and 250, which occur seven times each. The last round supplies exactly the missing meetings, and the fixed player's partner and eight opponents again run through every finite player. The translation group is noncyclic. The program builds all 501 rounds from the rows by `fixed501` and checks them in full, including the 25,050 player sets for repetition.
 
 ### Combining smaller schedules
 
