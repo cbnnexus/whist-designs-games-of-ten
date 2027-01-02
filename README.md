@@ -1,6 +1,6 @@
 # Games of ten in pairs with one player resting
 
-We give explicit simple **(2,10) generalized whist tournament designs** for 39 of the 42 possible exceptions in [Abel, Costa, Finizio and Greig, JCMCC 61 (2007), 3–19, Theorem 4.5](https://combinatorialpress.com/article/jcmcc/Volume%20061/vol-061-paper%201.pdf#page=15). We also give [families of whist frames over finite fields](FRAMES.md). The reference list is the one printed in 2007. We make no claim of priority.
+We give explicit simple **(2,10) generalized whist tournament designs** for all 42 possible exceptions in [Abel, Costa, Finizio and Greig, JCMCC 61 (2007), 3–19, Theorem 4.5](https://combinatorialpress.com/article/jcmcc/Volume%20061/vol-061-paper%201.pdf#page=15). We also give [families of whist frames over finite fields](FRAMES.md). The reference list is the one printed in 2007. We make no claim of priority.
 
 For $v=10n+1$ players, a schedule has $v$ rounds. Each player rests once. Each round divides the other players into $n$ games of five teams of two. Each pair of players are partners once and opponents eight times (Definition 1.1, $a=1$). Here **simple** means that no ten-player set occurs twice, even with different partners.
 
@@ -13,9 +13,9 @@ python -I -S verify.py --frames
 python -I -S verify.py 161 391 --export schedules
 ```
 
-The first command checks every listed order, the frame ingredients, the finite calculations used in the proofs, and three negative controls. Without `--frames` the program checks just the requested schedules, defaulting to all. Use **numbers of players** as arguments. Export requires a new directory. For example, `schedules/161.json` contains rounds, then games, then pairs of zero-based player numbers. Player $i$ rests in round $i$. For 2051 there are two files, `2051.json` and `2051-td.json`.
+The first command checks every listed order, the frame ingredients (uniform and unequal), the finite calculations used in the proofs, and negative controls. Without `--frames` the program checks just the requested schedules, defaulting to all. Use **numbers of players** as arguments. Export requires a new directory. For example, `schedules/161.json` contains rounds, then games, then pairs of zero-based player numbers. Player $i$ rests in round $i$. For 2051 there are two files, `2051.json` and `2051-td.json`.
 
-The verifier streams each schedule, checks every round as a partition, counts partnerships and oppositions separately for every unordered pair and stores the sorted player sets to detect repeats. Inspect `check` for the entire definition test. The extra frame test uses contiguous holes of size $h$ in place of single byes and demands zero meetings within a hole. The full-round test uses no holes and $v-1$ rounds. No search programs or remote services are required.
+The verifier streams each schedule, checks every round as a partition, counts partnerships and oppositions separately for every unordered pair and stores the sorted player sets to detect repeats. Inspect `check` for the entire definition test. The extra frame test uses contiguous holes of size $h$ for uniform frames (`check`) and arbitrary group partitions for the three unequal frames (`check_unequal_frame`), demanding zero meetings within any group. The full-round test uses no holes and $v-1$ rounds. No search programs or remote services are required.
 
 ## Certificates
 
@@ -35,6 +35,8 @@ The verifier streams each schedule, checks every round as a partition, counts pa
 | 47 | 471 | Translations on $\mathbb Z_{3}\times\mathbb Z_{157}$ | 22,137 |
 | 50 | 501 | One fixed player, translations on $\mathbb Z_4\times\mathbb Z_5^3$ | 25,050 |
 | 51 | 511 | Translations on $\mathbb Z_{7}\times\mathbb Z_{73}$ | 26,061 |
+| 58 | 581 | Unequal frame $50^{11}30^1$ | 33,698 |
+| 59 | 591 | Unequal frame $50^{11}40^1$ | 34,869 |
 | 68 | 681 | Frame $40^{17}$ | 46,308 |
 | 73 | 731 | Frame $10^{73}$ | 53,363 |
 | 79 | 791 | Frame $10^{79}$ | 62,489 |
@@ -45,6 +47,7 @@ The verifier streams each schedule, checks every round as a partition, counts pa
 | 93 | 931 | Frame $30^{31}$ | 86,583 |
 | 95 | 951 | Frame $50^{19}$ | 90,345 |
 | 98 | 981 | Translations on $\mathbb Z_{9}\times\mathbb Z_{109}$ | 96,138 |
+| 112 | 1121 | Unequal frame $10^{101}110^1$ | 125,552 |
 | 113 | 1131 | Frame $10^{113}$ | 127,803 |
 | 114 | 1141 | Frame $60^{19}$ | 130,074 |
 | 116 | 1161 | Frame $40^{29}$ | 134,676 |
@@ -61,7 +64,7 @@ The verifier streams each schedule, checks every round as a partition, counts pa
 | 207 | 2071 | Truncated transversal design | 428,697 |
 | 268 | 2681 | Frame $40^{67}$ | 718,508 |
 
-Each row is one case. Both constructions of the 2051-player schedule have the indicated game count. The other 3 parameters on the printed list are outside our result. They are 58, 59, 112. The excluded case $n=2$ is separate from the 42.
+Each row is one case, covering all 42 possible exceptions on the 2007 printed list (the impossible case $n=2$ is separate). Both constructions of the 2051-player schedule have the indicated game count, giving 43 schedules and 6,051,994 distinct games in total.
 
 ### Direct schedules
 
@@ -99,7 +102,7 @@ On each truncated line of length $m$, place a simple whist frame of type $10^m$,
 
 For each inflated player take the partial rounds indexed by that player on all lines through its point. They partition the other columns because each pair of points from distinct columns determines a unique line. Within each nonempty column adjoin a common extra player and use the corresponding 11-, 31-, 161- or 171-player schedule. Append the round resting the indexed player, then unite all rounds resting the extra player into one last round. No filler is needed for an empty column. Every pair is accounted for by exactly one line frame or one column filler. Games from distinct lines cannot coincide since lines share at most one point and each game uses ten different columns. Filler games lie within one column apart from the common extra player.
 
-The remaining constructions and all infinite statements are in [FRAMES.md](FRAMES.md).
+The remaining constructions, including the three unequal frames (581, 591 and 1121 players) and all infinite statements, are in [FRAMES.md](FRAMES.md).
 
 ## Credit and scope
 

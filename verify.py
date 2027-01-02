@@ -46,6 +46,43 @@ def check(v, rounds, hole=1, simple=True):
     return len(seen)
 
 
+def check_unequal_frame(groups, partial_rounds, simple=True):
+    # Abel et al., Def. 2.4 for arbitrary (possibly unequal) group sizes.
+    v = len(groups)
+    sizes = Counter(groups)
+    require(v > 0 and set(sizes) == set(range(len(sizes))), "groups")
+    partner = [bytearray(v) for _ in range(v)]
+    opponent = [bytearray(v) for _ in range(v)]
+    seen = set()
+    missed = Counter()
+    for hole, games in partial_rounds:
+        require(hole in sizes, "hole")
+        missed[hole] += 1
+        g = sizes[hole]
+        require((v - g) % 10 == 0 and len(games) == (v - g) // 10, "class size")
+        played = {x for x, grp in enumerate(groups) if grp == hole}
+        for game in games:
+            require(len(game) == 10, "size")
+            for i, x in enumerate(game):
+                require(type(x) is int and 0 <= x < v and x not in played, "player")
+                played.add(x)
+                for j in range(i):
+                    y = game[j]
+                    row = partner if i // 2 == j // 2 else opponent
+                    row[min(x, y)][max(x, y)] += 1
+            key = tuple(sorted(game))
+            if simple:
+                require(key not in seen, "repeat")
+                seen.add(key)
+        require(len(played) == v, "class partition")
+    require(missed == sizes, "class count")
+    for x, y in combinations(range(v), 2):
+        different = int(groups[x] != groups[y])
+        require(partner[x][y] == different, "partner")
+        require(opponent[x][y] == 8 * different, "opponent")
+    return len(seen)
+
+
 def rotational():
     raw = Path(__file__).with_name("cert161.json").read_bytes()
     require(
@@ -335,6 +372,8 @@ ORDERS = (
     471,
     501,
     511,
+    581,
+    591,
     681,
     731,
     791,
@@ -345,6 +384,7 @@ ORDERS = (
     931,
     951,
     981,
+    1121,
     1131,
     1141,
     1161,
@@ -434,6 +474,142 @@ def fixed501():
         for c in (0, 125)
         for r in range(25)
     ]
+
+
+def filler111(vary=True):
+    def opp11(i):
+        return tuple((i + s * k) % 11 for k in range(1, 6) for s in (1, -1))
+
+    def inside(s, r):
+        return tuple(110 if a == 10 else 11 * a + s for a in opp11(r))
+
+    rounds = []
+    for r in range(9):
+        p = list(range(10))
+        if vary:
+            p[0], p[r] = p[r], p[0]
+        labels = [9, r] + [(r + s * k) % 9 for k in range(1, 5) for s in (1, -1)]
+        for s in range(11):
+            rnd = [inside(s, r)]
+            rnd.extend(
+                tuple(11 * a + (s + z * (1 + p[a])) % 11 for a in labels)
+                for z in range(1, 11)
+            )
+            rounds.append(rnd)
+    for s in range(11):
+        rnd = [inside(s, 9)]
+        rnd.extend(tuple(11 * a + x for x in opp11(s)) for a in range(10))
+        rounds.append(rnd)
+    rounds.append([inside(s, 10) for s in range(11)])
+    return rounds
+
+
+def unequal_frame(v, also_frames=False):
+    starter = DATA[f"starter{v}"]
+    if v in (581, 591):
+        w = v - 551
+        expected = [a for a in range(550) if a % 11] + list(range(550, 550 + w))
+        require(sorted(chain.from_iterable(starter)) == expected, f"starter{v}")
+
+        def shift(x, t):
+            return x if x >= 550 else sum(
+                s * ((x // s + t // s) % d)
+                for s, d in ((275, 2), (55, 5), (11, 5), (1, 11))
+            )
+
+        ord_pr = [
+            [tuple(shift(x, t) for x in g) for g in starter] for t in range(550)
+        ]
+        specs = (
+            ((0, (7, 8, 9)), (1, (7, 9, 8)), (4, (8, 7, 9)))
+            if v == 581
+            else ((1, (7, 8, 9)), (2, (7, 9, 8)), (3, (8, 7, 9)), (4, (9, 8, 7)))
+        )
+        ext_pr = []
+        for k, tail in specs:
+            f = (0, 1, 2, 3, 4, 5, 6) + tail
+            for a in range(1, 11):
+                ext_pr.append([
+                    tuple(
+                        55 * i + 11 * ((y + k * (i // 5)) % 5) + (a * f[i] + t) % 11
+                        for x in range(5)
+                        for i in (x, x + 5)
+                    )
+                    for y in range(5)
+                    for t in range(11)
+                ])
+        if also_frames:
+            groups = [x % 11 for x in range(550)] + [11] * w
+            pr = [(t % 11, g) for t, g in enumerate(ord_pr)] + [(11, g) for g in ext_pr]
+            check_unequal_frame(groups, pr)
+        f51 = filler(50)
+        fw = prime(w + 1)
+        check(51, f51)
+        check(w + 1, fw)
+        for t in range(550):
+            u, loc = t % 11, t // 11
+            yield ord_pr[t] + [
+                tuple(v - 1 if a == 50 else 11 * a + u for a in g) for g in f51[loc]
+            ]
+        for i in range(w):
+            yield ext_pr[i] + [
+                tuple(v - 1 if a == w else 550 + a for a in g) for g in fw[i]
+            ]
+        yield [
+            tuple(11 * a + u for a in g) for u in range(11) for g in f51[50]
+        ] + [tuple(550 + a for a in g) for g in fw[w]]
+        return
+
+    require(v == 1121, "unequal order")
+    expected = [a for a in range(1010) if a % 101] + list(range(1010, 1120))
+    require(sorted(chain.from_iterable(starter)) == expected, "starter1121")
+
+    def shift(x, t):
+        return x if x >= 1010 else sum(
+            s * ((x // s + t // s) % d) for s, d in ((505, 2), (101, 5), (1, 101))
+        )
+
+    ord_pr = [
+        [tuple(shift(x, t) for x in g) for g in starter] for t in range(1010)
+    ]
+    ext_pr = []
+    for a, b, n, h in ((1, 4, 25, 1), (2, 86, 25, 1), (10, 91, 5, 0)):
+        for c in (0, 1):
+            for j in range(n):
+                z = pow(2, (100 // n) * j, 101)
+                ext_pr.append([
+                    tuple(
+                        p
+                        for x in range(5)
+                        for p in (
+                            505 * c + 101 * x + (t + z * a * pow(95, x, 101)) % 101,
+                            505 * (1 - c)
+                            + 101 * ((x + h) % 5)
+                            + (t + z * b * pow(95, (x + h) % 5, 101)) % 101,
+                        )
+                    )
+                    for t in range(101)
+                ])
+    if also_frames:
+        groups = [x % 101 for x in range(1010)] + [101] * 110
+        pr = [(t % 101, g) for t, g in enumerate(ord_pr)] + [(101, g) for g in ext_pr]
+        check_unequal_frame(groups, pr)
+    f11 = prime(11)
+    f111 = filler111()
+    check(11, f11)
+    check(111, f111)
+    for t in range(1010):
+        u, loc = t % 101, t // 101
+        yield ord_pr[t] + [
+            tuple(1120 if a == 10 else 101 * a + u for a in g) for g in f11[loc]
+        ]
+    for i in range(110):
+        yield ext_pr[i] + [
+            tuple(1120 if a == 110 else 1010 + a for a in g) for g in f111[i]
+        ]
+    yield [
+        tuple(101 * a + u for a in g) for u in range(101) for g in f11[10]
+    ] + [tuple(1010 + a for a in g) for g in f111[110]]
 
 
 def direct(v):
@@ -644,6 +820,8 @@ def schedule(v, also_frames=False):
         return product351()
     if v == 501:
         return fixed501()
+    if v in (581, 591, 1121):
+        return unequal_frame(v, also_frames)
     if v in TRUNCATED:
         return compose(*TRUNCATED[v])
     if str(v) in DATA["direct"]:
@@ -686,6 +864,28 @@ def controls():
         require(str(exc) == "repeat", "repeat control")
     else:
         raise ValueError("repeated game accepted")
+    check(111, filler111(False), 1, False)
+    try:
+        check(111, filler111(False))
+    except ValueError as exc:
+        require(str(exc) == "repeat", "filler111 repeat control")
+    else:
+        raise ValueError("repeated 111 filler game accepted")
+    f13 = list(frame13())
+    g13 = [x // 10 for x in range(130)]
+    pr13 = [(i // 10, rnd) for i, rnd in enumerate(f13)]
+    check_unequal_frame(g13, pr13)
+    bad_pr = list(pr13)
+    g0 = list(bad_pr[0][1])
+    a = g0[0]
+    g0[0] = (a[0], a[2], a[1], *a[3:])
+    bad_pr[0] = (0, g0)
+    try:
+        check_unequal_frame(g13, bad_pr)
+    except ValueError as exc:
+        require(str(exc) == "partner", "unequal frame control")
+    else:
+        raise ValueError("bad unequal frame accepted")
 
 
 def ingredients():
